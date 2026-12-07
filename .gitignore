@@ -1,0 +1,31 @@
+# Build e compilazione
+build/
+out/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.ilk
+*.pdb
+*.exp
+
+# CMake temporanei
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.dir/
+
+# File di sistema ed editor
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
