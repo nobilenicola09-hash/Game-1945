@@ -29,3 +29,9 @@ Makefile
 Thumbs.db
 .vscode/
 .vs/
+
+
+# Eccezioni per Raylib in lib/ e bin/
+!lib/raylib.dll
+!lib/raylib.lib
+!bin/raylib.dll
