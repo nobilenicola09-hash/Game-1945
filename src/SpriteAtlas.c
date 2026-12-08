@@ -48,7 +48,7 @@ bool Atlas_Load(const char *path)
     gSpriteRects[SPRITE_ENEMY_WHITE_RED] = (Rectangle){104.0f, 468.0f, 29.0f, 29.0f};
     gSpriteRects[SPRITE_ENEMY_LIGHT_GREEN] = (Rectangle){203.0f, 468.0f, 29.0f, 29.0f};
     gSpriteRects[SPRITE_ENEMY_BLUE] = (Rectangle){302.0f, 468.0f, 29.0f, 29.0f};
-    gSpriteRects[SPRITE_BOSS_SHIP] = (Rectangle){ 472.0f, 313.0f, 35.0f, 172.0f };
+    gSpriteRects[SPRITE_BOSS_SHIP] = (Rectangle){472.0f, 313.0f, 35.0f, 172.0f};
 
     // EXPLOSION SPRITE
     gSpriteRects[SPRITE_EXPLOSION_0] = (Rectangle){10.0f, 305.0f, 57.0f, 58.0f};
@@ -69,8 +69,10 @@ bool Atlas_Load(const char *path)
     gSpriteRects[SPRITE_HUD_BAR] = (Rectangle){374.0f, 212.0f, 125.0f, 15.0f};
     gSpriteRects[SPRITE_HUD_LIFE] = gSpriteRects[SPRITE_PLAYER_0W];
     gSpriteRects[SPRITE_HUD_LOGO_1945] = (Rectangle){706.0f, 405.0f, 113.0f, 57.0f};
+    gSpriteRects[SPRITE_HUD_SHIELD] = (Rectangle){145.0f, 268.0f, 21.0f, 32.0f};
 
- 
+    //---POWERUPS----//
+    gSpriteRects[SPRITE_POWERUP_SHIELD] = gSpriteRects[SPRITE_HUD_SHIELD];
 
     return true;
 }

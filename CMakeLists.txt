@@ -4,7 +4,7 @@ project(Game1945 LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# --- Eseguibile gioco ---
+# Eseguibile gioco
 add_executable(Game1945
     src/1945.c
     src/AudioManager.c
@@ -17,6 +17,7 @@ add_executable(Game1945
     src/PlayerMovment.c
     src/Score.c
     src/SpriteAtlas.c
+    src/PowerUp.c
 )
 
 target_include_directories(Game1945 PRIVATE include)
@@ -35,7 +36,7 @@ add_custom_command(TARGET Game1945 POST_BUILD
             "$<TARGET_FILE_DIR:Game1945>/resource"
 )
 
-# --- Eseguibile  tester ---
+#  tester
 add_executable(Game1945Tester
     src/Tester_Unit.c
     src/AudioManager.c

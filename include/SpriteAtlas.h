@@ -49,7 +49,10 @@ typedef enum SpriteId
     SPRITE_HUD_BAR,
     SPRITE_HUD_LIFE,
     SPRITE_HUD_LOGO_1945,
+     SPRITE_HUD_SHIELD,
 
+    // PowerUps
+    SPRITE_POWERUP_SHIELD,
   
     
     SPRITE_COUNT

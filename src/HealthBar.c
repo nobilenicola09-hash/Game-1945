@@ -13,11 +13,15 @@ void HealthBar_Init(HealthBar *bar, Rectangle barBounds, Rectangle logoBounds, V
     bar->maxHp = (maxHp > 0) ? maxHp : 1;
     bar->currentHp = bar->maxHp;
     bar->lives = (lives >= 0) ? lives : 0;
+    bar->hasShield = false;
+    bar->shieldScale = bar->lifeScale;
+    bar->shieldGap = 8.0f;
     bar->fillColor = (Color){0, 175, 65, 255};
     bar->emptyColor = (Color){15, 15, 15, 255};
     bar->barSprite = SPRITE_HUD_BAR;
     bar->lifeSprite = SPRITE_HUD_LIFE;
     bar->logoSprite = SPRITE_HUD_LOGO_1945;
+    bar->shieldSprite = SPRITE_POWERUP_SHIELD; 
 }
 
 void HealthBar_SetState(HealthBar *bar, int hp, int lives)
@@ -31,6 +35,14 @@ void HealthBar_SetState(HealthBar *bar, int hp, int lives)
         hp = bar->maxHp;
     bar->currentHp = hp;
     bar->lives = (lives >= 0) ? lives : 0;
+}
+
+void HealthBar_SetShield(HealthBar *bar, bool hasShield)
+{
+    if (!bar)
+        return;
+
+    bar->hasShield = hasShield;
 }
 
 void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
@@ -77,6 +89,14 @@ void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
             bar->livesStartPos.x + (float)i * bar->lifeSpacing,
             bar->livesStartPos.y};
         Atlas_Draw(bar->lifeSprite, pos, bar->lifeScale, WHITE);
+    }
+
+    // 4b. Icona scudo a 1 hit affianco alle vite
+    if (bar->hasShield)
+    {
+        float shieldX = bar->livesStartPos.x + (float)bar->lives * bar->lifeSpacing + bar->shieldGap;
+        Vector2 shieldPos = { shieldX, bar->livesStartPos.y };
+        Atlas_Draw(bar->shieldSprite, shieldPos, bar->shieldScale, WHITE);
     }
 
     // 5. Logo 1945 a destra

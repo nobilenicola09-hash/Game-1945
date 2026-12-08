@@ -11,6 +11,7 @@
 #include "Explosion.h"
 #include "AudioManager.h"
 #include "Score.h"
+#include "PowerUp.h"
 
 typedef enum
 {
@@ -35,16 +36,16 @@ int main(void)
     Atlas_Load("resource/1945_atlas.png");
 
     static const Rectangle scoreDigitRects[10] = {
-        { 132.0f, 84.0f, 108.0f, 122.0f}, // 0
-        { 248.0f, 85.0f,  56.0f, 121.0f}, // 1
-        { 312.0f, 84.0f,  98.0f, 122.0f}, // 2
-        { 407.0f, 85.0f,  77.0f, 110.0f}, // 3
-        { 493.0f, 85.0f,  80.0f, 110.0f}, // 4
-        { 582.0f, 85.0f,  74.0f, 110.0f}, // 5
-        { 667.0f, 85.0f,  80.0f, 110.0f}, // 6
-        { 755.0f, 85.0f,  70.0f, 110.0f}, // 7
-        { 835.0f, 85.0f,  78.0f, 110.0f}, // 8
-        { 928.0f, 85.0f,  78.0f, 110.0f}  // 9
+        {132.0f, 84.0f, 108.0f, 122.0f}, // 0
+        {248.0f, 85.0f, 56.0f, 121.0f},  // 1
+        {312.0f, 84.0f, 98.0f, 122.0f},  // 2
+        {407.0f, 85.0f, 77.0f, 110.0f},  // 3
+        {493.0f, 85.0f, 80.0f, 110.0f},  // 4
+        {582.0f, 85.0f, 74.0f, 110.0f},  // 5
+        {667.0f, 85.0f, 80.0f, 110.0f},  // 6
+        {755.0f, 85.0f, 70.0f, 110.0f},  // 7
+        {835.0f, 85.0f, 78.0f, 110.0f},  // 8
+        {928.0f, 85.0f, 78.0f, 110.0f}   // 9
     };
     Rectangle scoreLabelRect = {84.0f, 545.0f, 664.0f, 123.0f};
 
@@ -78,6 +79,7 @@ int main(void)
     float blinkTimer = 0.0f;
     bool playerDying = false;
     float gameOverTimer = 0.0f;
+    bool playerHasShield = false;
 
     // HEALTH BAR
     HealthBar healthBar;
@@ -104,6 +106,9 @@ int main(void)
 
     char title[100];
     GameState gameState = GAME_PLAYING;
+
+    PowerUpManager powerUpManager;
+    PowerUpManager_Init(&powerUpManager, screenWidth, screenHeight, 8.0f);
 
     EnemyPool enemyPool;
     EnemyPool_Init(&enemyPool);
@@ -138,6 +143,7 @@ int main(void)
         {
             Background_Update(&bg, dt, screenWidth, screenHeight);
             HealthBar_SetState(&healthBar, playerHealth, playerHealth);
+            HealthBar_SetShield(&healthBar, playerHasShield);
 
             Vector2 prevPlayerPos = PlayerPosition;
             Rectangle src = Atlas_GetRect(currentAnim->frames[currentAnim->currentIndex]);
@@ -216,8 +222,9 @@ int main(void)
                 BulletPool_Update(&bulletPool, screenHeight);
                 EnemyPool_Update(&enemyPool, &bulletenemyPool, screenWidth, screenHeight);
                 BulletPool_Update(&bulletenemyPool, screenHeight);
+                PowerUpManager_Update(&powerUpManager, dt);
 
-                CheckCollisions(&bulletPool, &bulletenemyPool, &enemyPool, PlayerPosition, PlayerSize, &playerHealth, &invulnTimer, &explosionPool, &audio, &scoreUI);
+                CheckCollisions(&bulletPool, &bulletenemyPool, &enemyPool, &powerUpManager, PlayerPosition, PlayerSize, &playerHealth, &playerHasShield, &invulnTimer, &explosionPool, &audio, &scoreUI);
 
                 if (invulnTimer > 0.0f)
                 {
@@ -264,10 +271,11 @@ int main(void)
         }
         else if (gameState == GAME_OVER)
         {
-            if (IsKeyPressed(KEY_R))
+                       if (IsKeyPressed(KEY_R))
             {
                 PlayerPosition = playerStartPos;
                 playerHealth = playerStartHealth;
+                playerHasShield = false;
                 invulnTimer = 0.0f;
                 blinkTimer = 0.0f;
                 playerDying = false;
@@ -275,6 +283,7 @@ int main(void)
                 enemySpawnTimer = 0.0f;
                 bossSpawned = false;
                 ScoreUI_Reset(&scoreUI);
+                PowerUpManager_Reset(&powerUpManager);
 
                 currentAnim = &animIdle;
                 currentAnim->currentIndex = 0;
@@ -294,6 +303,7 @@ int main(void)
                 EnemyPool_Spawn(&enemyPool, restartPos, restartSpeed, EnemySize, 1);
 
                 HealthBar_SetState(&healthBar, playerHealth, playerHealth);
+                HealthBar_SetShield(&healthBar, false);
                 AudioManager_RestartMusic(&audio);
                 gameState = GAME_PLAYING;
             }
@@ -337,10 +347,12 @@ int main(void)
             BulletPool_Draw(&bulletPool, SPRITE_BULLET_PLAYER);
             EnemyPool_Draw(&enemyPool);
             BulletPool_Draw(&bulletenemyPool, SPRITE_BULLET_ENEMY);
+            PowerUpManager_Draw(&powerUpManager, SPRITE_POWERUP_SHIELD);
             ExplosionPool_Draw(&explosionPool);
             HealthBar_Draw(&healthBar, screenWidth, screenHeight);
             ScoreUI_Draw(&scoreUI);
         }
+
         else if (gameState == GAME_OVER)
         {
             const char *gameOverText = "GAME OVER";
@@ -362,7 +374,8 @@ int main(void)
                 (screenHeight - restartFontSize) / 2 + 34,
                 restartFontSize,
                 RAYWHITE);
-        }
+           
+            }
 
         EndDrawing();
     }
