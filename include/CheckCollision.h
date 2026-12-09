@@ -24,4 +24,4 @@ void CheckCollisions(
     ScoreUI *score
 );
 
-#endif
+#endif// COLLISION_H

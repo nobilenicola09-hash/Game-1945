@@ -20,7 +20,7 @@ void UpdatePlayerMovement(
     if (IsKeyDown(KEY_UP))    PlayerPosition->y -= speed;
     if (IsKeyDown(KEY_DOWN))  PlayerPosition->y += speed;
 
-    //-FOR SCREEN LIMIT (basato sulla dimensione reale disegnata)--//
+    //FOR SCREEN LIMIT//
     float hudHeight = 85.0f;
     float maxX = (float)screenWidth - playerDrawSize.x;
     float maxY = (float)screenHeight - hudHeight - playerDrawSize.y;
@@ -34,7 +34,7 @@ void UpdatePlayerMovement(
     if (PlayerPosition->y < 0.0f) PlayerPosition->y = 0.0f;
     if (PlayerPosition->y > maxY) PlayerPosition->y = maxY;
 
-    //--FOR SHOOT BULLET --//
+    //FOR SHOOT BULLET//
     if (IsKeyPressed(KEY_SPACE))
     {
         Vector2 spawnPos = {

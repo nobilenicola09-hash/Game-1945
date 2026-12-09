@@ -24,7 +24,7 @@ void CheckCollisions(
 
     Rectangle playerRect = {playerPos.x, playerPos.y, playerSize.x, playerSize.y};
 
-    // 1. Proiettili del player vs Nemici
+    
     if (playerBullets != NULL && enemies != NULL)
     {
         for (int i = 0; i < MAX_BULLETS; i++)
@@ -70,7 +70,7 @@ void CheckCollisions(
         }
     }
 
-    // 2. Player vs PowerUp
+    
     if (powerUps != NULL)
     {
         for (int i = 0; i < MAX_POWERUPS; i++)
@@ -97,7 +97,7 @@ void CheckCollisions(
         }
     }
 
-    // 3. Proiettili dei nemici vs Player (1 danno + 2s invulnerabilita', o assorbito da 1 hit di scudo)
+    
     if (enemyBullets != NULL)
     {
         for (int i = 0; i < MAX_BULLETS; i++)
@@ -142,7 +142,7 @@ void CheckCollisions(
         }
     }
 
-    // 4. Nemici vs Player (impatto diretto)
+   
     if (enemies != NULL)
     {
         for (int j = 0; j < MAX_ENEMIES; j++)

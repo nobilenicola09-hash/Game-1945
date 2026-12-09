@@ -29,4 +29,4 @@ void Background_Init(Background *bg, SpriteId waterSprite, float tileScale, floa
 void Background_Update(Background *bg, float dt, int screenWidth, int screenHeight);
 void Background_Draw(const Background *bg, int screenWidth, int screenHeight);
 
-#endif
+#endif //BACKGROUND_H

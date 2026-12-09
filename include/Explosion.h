@@ -26,4 +26,4 @@ void ExplosionPool_Spawn(ExplosionPool *pool, Vector2 centerPos, float scale, fl
 void ExplosionPool_Update(ExplosionPool *pool, float dt);
 void ExplosionPool_Draw(const ExplosionPool *pool);
 
-#endif
+#endif //EXPLOSION_H

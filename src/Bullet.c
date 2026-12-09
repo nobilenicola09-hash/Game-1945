@@ -29,7 +29,7 @@ bool BulletPool_Spawn(BulletPool *pool, Vector2 pos, Vector2 speed, Vector2 size
             return true;
         }
     }
-    return false; // Pool esaurito
+    return false;
 }
 
 void BulletPool_Despawn(Bullet *bullet)

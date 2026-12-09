@@ -4,14 +4,14 @@
 #include "SpriteAtlas.h"
 #include "Score.h"
 
-TESTER_CASE(tester_enemy_kill_adds_five_points) // Testa che l'abbattimento di un nemico aggiunga 5 punti
+TESTER_CASE(tester_enemy_kill_adds_five_points) 
 {
     int score = 0;
-    score += 5;
-    TESTER_INT_EQ(5, score);
+    score += 10;
+    TESTER_INT_EQ(10, score);
 }
 
-TESTER_CASE(tester_enemy_pool_init_resets_all) // Testa che EnemyPool_Init disattivi tutti gli slot e azzeri nextIndex
+TESTER_CASE(tester_enemy_pool_init_resets_all)
 {
     EnemyPool pool;
     EnemyPool_Init(&pool);
@@ -24,7 +24,7 @@ TESTER_CASE(tester_enemy_pool_init_resets_all) // Testa che EnemyPool_Init disat
     }
 }
 
-TESTER_CASE(tester_enemy_pool_spawn_single) // Testa lo spawn corretto di un singolo nemico nella pool
+TESTER_CASE(tester_enemy_pool_spawn_single) 
 {
     EnemyPool pool;
     EnemyPool_Init(&pool);
@@ -39,7 +39,7 @@ TESTER_CASE(tester_enemy_pool_spawn_single) // Testa lo spawn corretto di un sin
     TESTER_INT_EQ(100, pool.items[0].Health);
 }
 
-TESTER_CASE(tester_enemy_pool_prevents_overlap) // Testa che EnemyPool_Spawn blocchi uno spawn troppo vicino a un nemico attivo
+TESTER_CASE(tester_enemy_pool_prevents_overlap)
 {
     EnemyPool pool;
     EnemyPool_Init(&pool);
@@ -51,7 +51,7 @@ TESTER_CASE(tester_enemy_pool_prevents_overlap) // Testa che EnemyPool_Spawn blo
     TESTER_TRUE(!EnemyPool_Spawn(&pool, (Vector2){102.0f, -32.0f}, speed, size, 100));
 }
 
-TESTER_CASE(tester_enemy_pool_max_capacity) // Testa che la pool non superi MAX_ENEMIES nemici attivi
+TESTER_CASE(tester_enemy_pool_max_capacity) 
 {
     EnemyPool pool;
     EnemyPool_Init(&pool);
@@ -60,7 +60,7 @@ TESTER_CASE(tester_enemy_pool_max_capacity) // Testa che la pool non superi MAX_
     Vector2 size = {28.0f, 28.0f};
     int spawned = 0;
 
-    // Spazia in X e Y per evitare il blocco da spawnPadding (6.0f)
+  
     for (int i = 0; i < MAX_ENEMIES + 4; i++)
     {
         Vector2 pos = {(float)((i % 5) * 80), -32.0f - (float)((i / 5) * 60)};
@@ -73,7 +73,7 @@ TESTER_CASE(tester_enemy_pool_max_capacity) // Testa che la pool non superi MAX_
     TESTER_INT_EQ(MAX_ENEMIES, spawned);
 }
 
-TESTER_CASE(tester_enemy_pool_despawn) // Testa che EnemyPool_Despawn disattivi il nemico selezionato
+TESTER_CASE(tester_enemy_pool_despawn) 
 {
     EnemyPool pool;
     EnemyPool_Init(&pool);
@@ -85,7 +85,7 @@ TESTER_CASE(tester_enemy_pool_despawn) // Testa che EnemyPool_Despawn disattivi 
     TESTER_TRUE(!pool.items[0].active);
 }
 
-TESTER_CASE(tester_assets_files_exist) // Testa che i file principali in resource/ esistano su disco
+TESTER_CASE(tester_assets_files_exist) 
 {
     TESTER_TRUE(FileExists("resource/1945_atlas.png"));
     TESTER_TRUE(FileExists("resource/score.png"));
@@ -94,7 +94,7 @@ TESTER_CASE(tester_assets_files_exist) // Testa che i file principali in resourc
     TESTER_TRUE(FileExists("resource/assets/audio/snd_explosion2.wav"));
 }
 
-TESTER_CASE(tester_atlas_rects_valid) // Testa che Atlas_Load carichi la texture e imposti rettangoli validi
+TESTER_CASE(tester_atlas_rects_valid) 
 {
     SetConfigFlags(FLAG_WINDOW_HIDDEN);
     InitWindow(640, 480, "Test Atlas");
@@ -112,12 +112,12 @@ TESTER_CASE(tester_atlas_rects_valid) // Testa che Atlas_Load carichi la texture
 }
 
 TESTER_RUNNER(
-    tester_enemy_kill_adds_five_points,  // Verifica +5 punti per nemico abbattuto
-    tester_enemy_pool_init_resets_all,   // Verifica inizializzazione pulita della pool nemici
-    tester_enemy_pool_spawn_single,      // Verifica spawn singolo e attivazione slot
-    tester_enemy_pool_prevents_overlap,  // Verifica blocco spawn sovrapposto/troppo vicino
-    tester_enemy_pool_max_capacity,      // Verifica rispetto del limite MAX_ENEMIES
-    tester_enemy_pool_despawn,           // Verifica disattivazione nemico tramite Despawn
-    tester_assets_files_exist,           // Verifica presenza fisica degli asset in resource/
-    tester_atlas_rects_valid             // Verifica caricamento atlas e dimensioni rettangoli
+    tester_enemy_kill_adds_five_points,  
+    tester_enemy_pool_init_resets_all,   
+    tester_enemy_pool_spawn_single,     
+    tester_enemy_pool_prevents_overlap,  
+    tester_enemy_pool_max_capacity,      
+    tester_enemy_pool_despawn,          
+    tester_assets_files_exist,           
+    tester_atlas_rects_valid             
 )

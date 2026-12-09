@@ -18,15 +18,15 @@ bool Atlas_Load(const char *path)
 
     SetTextureFilter(gAtlasTexture, TEXTURE_FILTER_POINT);
 
-    // Inizializza tutti i rettangoli a vuoto
+   
     for (int i = 0; i < SPRITE_COUNT; i++)
     {
         gSpriteRects[i] = (Rectangle){0.0f, 0.0f, 0.0f, 0.0f};
     }
 
-    // =========================================================================
-    // SOSTITUISCI QUI LE COORDINATE REALI (x, y, larghezza, altezza) DAL PNG
-    // =========================================================================
+  
+    // cordinate viste su krita (x, y, larghezza, altezza)
+   
 
     // PLAYER SPRITE Vertical
     gSpriteRects[SPRITE_PLAYER_0H] = (Rectangle){305.0f, 112.0f, 56.0f, 52.0f};
@@ -59,19 +59,19 @@ bool Atlas_Load(const char *path)
     gSpriteRects[SPRITE_EXPLOSION_5] = (Rectangle){336.0f, 305.0f, 58.0f, 58.0f};
     gSpriteRects[SPRITE_EXPLOSION_6] = (Rectangle){402.0f, 305.0f, 56.0f, 58.0f};
 
-    //---BACKGROUND----//
+    //BACKGROUND//
     gSpriteRects[SPRITE_BG_WATER] = (Rectangle){270.0f, 369.0f, 29.0f, 29.0f};
     gSpriteRects[SPRITE_BG_ISLAND_1] = (Rectangle){105.0f, 503.0f, 60.0f, 56.0f};
     gSpriteRects[SPRITE_BG_ISLAND_2] = (Rectangle){171.0f, 503.0f, 60.0f, 56.0f};
     gSpriteRects[SPRITE_BG_ROCK] = (Rectangle){242.0f, 513.0f, 46.0f, 44.0f};
 
-    //---HUD / HEALTHBAR----//
+    //HUD / HEALTHBAR//
     gSpriteRects[SPRITE_HUD_BAR] = (Rectangle){374.0f, 212.0f, 125.0f, 15.0f};
     gSpriteRects[SPRITE_HUD_LIFE] = gSpriteRects[SPRITE_PLAYER_0W];
     gSpriteRects[SPRITE_HUD_LOGO_1945] = (Rectangle){706.0f, 405.0f, 113.0f, 57.0f};
     gSpriteRects[SPRITE_HUD_SHIELD] = (Rectangle){145.0f, 268.0f, 21.0f, 32.0f};
 
-    //---POWERUPS----//
+    //POWERUPS//
     gSpriteRects[SPRITE_POWERUP_SHIELD] = gSpriteRects[SPRITE_HUD_SHIELD];
 
     return true;

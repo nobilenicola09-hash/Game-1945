@@ -60,6 +60,7 @@ int main(void)
         0.16f,
         2.0f);
 
+        // PLAYER
     static const SpriteId playerIdleFrames[1] = {SPRITE_PLAYER_0H};
     static const SpriteId playerVertFrames[3] = {SPRITE_PLAYER_0H, SPRITE_PLAYER_1H, SPRITE_PLAYER_2H};
     static const SpriteId playerHorizFrames[3] = {SPRITE_PLAYER_0W, SPRITE_PLAYER_1W, SPRITE_PLAYER_2W};
@@ -69,7 +70,6 @@ int main(void)
     SpriteAnim animHoriz = Atlas_AnimCreate(playerHorizFrames, 3, 0.18f, true);
     SpriteAnim *currentAnim = &animIdle;
 
-    // PLAYER
     const Vector2 playerStartPos = {320.0f, 380.0f};
     const int playerStartHealth = 3;
     Vector2 PlayerPosition = playerStartPos;
@@ -122,7 +122,7 @@ int main(void)
     ExplosionPool explosionPool;
     ExplosionPool_Init(&explosionPool);
 
-    // Primo nemico fuori dallo schermo in alto
+    
     Vector2 firstPos = {
         (float)GetRandomValue(0, screenWidth - (int)EnemySize.x),
         -32.0f};
@@ -188,7 +188,7 @@ int main(void)
 
                 Atlas_AnimUpdate(currentAnim, dt);
 
-                // Spawn del Boss a 100 punti (una volta sola)
+                
                 if (!bossSpawned && scoreUI.value >= 100)
                 {
                     Vector2 bossSize = {56.0f, 96.0f};
@@ -242,7 +242,7 @@ int main(void)
                 {
                     playerHealth = 0;
                     playerDying = true;
-                    gameOverTimer = 7 * 0.07f; // Durata esatta dei 7 frame (0.49s)
+                    gameOverTimer = 7 * 0.07f; 
                     ExplosionPool_Spawn(
                         &explosionPool,
                         (Vector2){PlayerPosition.x + playerDrawSize.x * 0.5f, PlayerPosition.y + playerDrawSize.y * 0.5f},
@@ -309,7 +309,7 @@ int main(void)
             }
         }
 
-        sprintf(title, "1945 - HP: %d", playerHealth);
+        sprintf(title, "1945");
         SetWindowTitle(title);
 
         // Draw

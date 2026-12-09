@@ -37,7 +37,7 @@ static void TrySpawnProp(Background *bg, int screenWidth)
         {
             SpriteId sp = PickRandomPropSprite();
             Rectangle rect = Atlas_GetRect(sp);
-            float scale = GetRandomValue(8, 13) / 10.0f; // variazione leggera tra 0.8x e 1.3x
+            float scale = GetRandomValue(8, 13) / 10.0f; 
             float w = rect.width * scale;
             float h = rect.height * scale;
 

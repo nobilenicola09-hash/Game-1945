@@ -31,4 +31,4 @@ void ScoreUI_Add(ScoreUI *ui, int points);
 void ScoreUI_Reset(ScoreUI *ui);
 void ScoreUI_Draw(const ScoreUI *ui);
 
-#endif
+#endif //SCORE_H

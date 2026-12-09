@@ -7,7 +7,7 @@ typedef enum SpriteId
 {
     SPRITE_NONE = 0,
 
-    // Player (3 frame di animazione)
+    // Player 
     // Horizontal
     SPRITE_PLAYER_0W,
     SPRITE_PLAYER_1W,
@@ -22,6 +22,8 @@ typedef enum SpriteId
     SPRITE_BULLET_PLAYER,
     SPRITE_BULLET_ENEMY,
 
+
+    //Enemy
     SPRITE_ENEMY_DARK_GREEN,
     SPRITE_ENEMY_WHITE_RED,
     SPRITE_ENEMY_LIGHT_GREEN,
@@ -69,18 +71,17 @@ typedef struct SpriteAnim
     bool finished;
 } SpriteAnim;
 
-// Carica la texture una sola volta e imposta i rettangoli dell'atlas
+
 bool Atlas_Load(const char *path);
 void Atlas_Unload(void);
 Rectangle Atlas_GetRect(SpriteId id);
 
-// Disegna un singolo sprite fisso (con scala) oppure adattato a un Rectangle di destinazione
 void Atlas_Draw(SpriteId id, Vector2 position, float scale, Color tint);
 void Atlas_DrawRect(SpriteId id, Rectangle dest, Color tint);
 
-// Gestione animazione multi-frame (es. i 3 frame del player)
+
 SpriteAnim Atlas_AnimCreate(const SpriteId *frames, int frameCount, float frameDuration, bool loop);
 void Atlas_AnimUpdate(SpriteAnim *anim, float dt);
 void Atlas_AnimDraw(const SpriteAnim *anim, Vector2 position, float scale, Color tint);
 
-#endif
+#endif//SPRITE_ATLAS_H

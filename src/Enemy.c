@@ -21,7 +21,7 @@ void EnemyPool_Init(EnemyPool *pool)
 
 bool EnemyPool_Spawn(EnemyPool *pool, Vector2 pos, Vector2 speed, Vector2 size, int Health)
 {
-    // Evita di spawnare sopra o troppo vicino a un nemico già attivo
+    
     const float spawnPadding = 6.0f;
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
@@ -121,10 +121,10 @@ void EnemyPool_Update(EnemyPool *pool, BulletPool *enemyBullets, int screenWidth
             continue;
         }
 
-        // Movimento orizzontale
+       
         e->pos.x += e->speed.x;
 
-        // Rimbalzo sui bordi laterali
+        
         if (e->pos.x <= 0.0f)
         {
             e->pos.x = 0.0f;
@@ -144,13 +144,13 @@ void EnemyPool_Update(EnemyPool *pool, BulletPool *enemyBullets, int screenWidth
             }
         }
 
-        // Discesa lenta a scatti stile Space Invaders
+       
         if (doStepDown)
         {
             e->pos.y += stepDown;
         }
 
-        // Se scende oltre il fondo dello schermo, despawna
+       
         if (e->pos.y > (float)screenHeight)
         {
             EnemyPool_Despawn(e);
@@ -158,7 +158,7 @@ void EnemyPool_Update(EnemyPool *pool, BulletPool *enemyBullets, int screenWidth
         }
     }
 
-    // Impedisce ai nemici attivi di sovrapporsi tra loro
+   
     const float minGap = 2.0f;
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
@@ -215,7 +215,7 @@ void EnemyPool_Update(EnemyPool *pool, BulletPool *enemyBullets, int screenWidth
                     }
                 }
 
-                // Riallinea ai bordi laterali se la spinta ha portato uno dei due fuori
+               
                 if (a->pos.x < 0.0f) a->pos.x = 0.0f;
                 if (a->pos.x + a->size.x > (float)screenWidth) a->pos.x = (float)screenWidth - a->size.x;
                 if (b->pos.x < 0.0f) b->pos.x = 0.0f;
@@ -224,7 +224,7 @@ void EnemyPool_Update(EnemyPool *pool, BulletPool *enemyBullets, int screenWidth
         }
     }
 
-    // Gestione sparo dopo aver risolto eventuali spostamenti
+   
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
         Enemy *e = &pool->items[i];

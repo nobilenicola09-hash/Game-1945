@@ -50,17 +50,17 @@ void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
     if (!bar || bar->maxHp <= 0)
         return;
 
-    // 0. Pannello grigio in basso per tutta la zona HUD
+ 
     float hudHeight = 80.0f;
     DrawRectangle(0.0f, (float)screenHeight - hudHeight, (float)screenWidth, hudHeight, (Color){48, 48, 48, 255});
 
-    // 1. Sfondo scuro dentro la barra
+    
     DrawRectangleRec(bar->barBounds, bar->emptyColor);
 
-    // 2. Cornice / sprite della barra dall'atlas
+    
     Atlas_DrawRect(bar->barSprite, bar->barBounds, WHITE);
 
-    // 3. Riempimento verde SOPRA il nero dello sprite, ma DENTRO la cornice grigia
+   
     float ratio = (float)bar->currentHp / (float)bar->maxHp;
     if (ratio < 0.0f)
         ratio = 0.0f;
@@ -82,7 +82,7 @@ void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
         DrawRectangleRec(fillRect, bar->fillColor);
     }
 
-    // 4. Icone delle vite sopra la barra
+  
     for (int i = 0; i < bar->lives; i++)
     {
         Vector2 pos = {
@@ -91,7 +91,7 @@ void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
         Atlas_Draw(bar->lifeSprite, pos, bar->lifeScale, WHITE);
     }
 
-    // 4b. Icona scudo a 1 hit affianco alle vite
+    
     if (bar->hasShield)
     {
         float shieldX = bar->livesStartPos.x + (float)bar->lives * bar->lifeSpacing + bar->shieldGap;
@@ -99,6 +99,6 @@ void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight)
         Atlas_Draw(bar->shieldSprite, shieldPos, bar->shieldScale, WHITE);
     }
 
-    // 5. Logo 1945 a destra
+
     Atlas_DrawRect(bar->logoSprite, bar->logoBounds, WHITE);
 }

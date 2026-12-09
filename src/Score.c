@@ -72,7 +72,7 @@ void ScoreUI_Draw(const ScoreUI *ui)
         DrawTexturePro(ui->texture, ui->labelRect, labelDst, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
     }
 
-    // Converte il punteggio in cifre e calcola la larghezza totale reale
+
     char buffer[16];
     snprintf(buffer, sizeof(buffer), "%d", ui->value);
     int len = (int)strlen(buffer);
@@ -90,7 +90,7 @@ void ScoreUI_Draw(const ScoreUI *ui)
         }
     }
 
-    // Centra le cifre sotto la scritta SCORE:
+    
     float labelWidth = (ui->labelRect.width > 0.0f) ? (ui->labelRect.width * ui->scale) : 0.0f;
     float startX = (labelWidth > 0.0f)
         ? (ui->labelPos.x + (labelWidth - totalWidth) * 0.5f)

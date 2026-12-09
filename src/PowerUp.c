@@ -61,7 +61,7 @@ void PowerUpManager_Update(PowerUpManager *manager, float dt) {
 
         p->position.y += p->speedY * dt;
 
-        // Se esce dal fondo dello schermo, disattiva
+      
         if (p->position.y - p->radius > (float)manager->screenHeight) {
             p->active = false;
             p->type = POWERUP_NONE;

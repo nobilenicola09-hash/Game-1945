@@ -21,4 +21,4 @@ void AudioManager_Unload(AudioManager *audio);
 void AudioManager_StopMusic(AudioManager *audio);
 void AudioManager_RestartMusic(AudioManager *audio);
 
-#endif
+#endif //AUDIO_MANAGER_H

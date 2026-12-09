@@ -25,4 +25,4 @@ void BulletPool_Despawn(Bullet *bullet);
 void BulletPool_Update(BulletPool *pool, int screenHeight);
 void BulletPool_Draw(const BulletPool *pool, SpriteId spriteId);
 
-#endif
+#endif //BULLET_H

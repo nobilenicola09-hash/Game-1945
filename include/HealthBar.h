@@ -31,4 +31,4 @@ void HealthBar_SetState(HealthBar *bar, int hp, int lives);
 void HealthBar_SetShield(HealthBar *bar, bool hasShield);
 void HealthBar_Draw(const HealthBar *bar, int screenWidth, int screenHeight);
 
-#endif
+#endif //HEALTHBAR_H
